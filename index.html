@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POC DE NEGÓCIOS VENDAS</title>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #f4f4f4;
+            --border-color: #ddd;
+            --text-color: #333;
+            --success-color: #28a745;
+            --dark-color: #343a40;
+            --danger-color: #dc3545;
+            --disabled-bg: #e9ecef;
+            --email-color: #6f42c1;
+            --btn-doc-color: #17a2b8;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #e9ecef; margin: 0; padding: 20px; color: var(--text-color); }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: relative; }
+        
+        .top-buttons { position: absolute; top: 20px; right: 20px; display: flex; gap: 10px; }
+        .btn-reset { background-color: var(--success-color); color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; transition: background 0.3s; }
+        .btn-reset:hover { background-color: #218838; }
+
+        header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; padding-top: 20px; }
+        h1 { color: var(--primary-color); margin: 0; }
+        h2, h3 { color: #444; margin-top: 20px; }
+        
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; }
+        input[type="text"], input[type="number"], input[type="date"], select, textarea { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px; box-sizing: border-box; }
+        input[type="file"] { background-color: white; padding: 10px; }
+        
+        /* Botões Específicos do POC */
+        .btn-email-poc { background-color: var(--email-color); color: white; padding: 15px 30px; border: none; border-radius: 4px; cursor: pointer; font-size: 18px; font-weight: bold; width: 100%; margin-top: 20px; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .btn-email-poc:hover { background-color: #5a32a3; }
+
+        .poc-buttons-container { display: flex; gap: 15px; margin-top: 15px; flex-wrap: wrap; }
+        .btn-doc-poc {
+            background-color: var(--btn-doc-color); color: white; text-decoration: none;
+            padding: 12px 20px; border-radius: 5px; font-weight: bold; display: flex; align-items: center; gap: 8px; flex: 1; justify-content: center;
+            transition: background 0.3s;
+        }
+        .btn-doc-poc:hover { background-color: #117a8b; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .section-content { animation: fadeIn 0.5s; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-buttons">
+        <button class="btn-reset" onclick="novaSolicitacao()" title="Limpar formulário">↻ NOVA SOLICITAÇÃO</button>
+    </div>
+
+    <header>
+        <h1>POC DE NEGÓCIOS VENDAS</h1>
+        <p>Formulário Exclusivo para Solicitação de POC</p>
+    </header>
+
+    <div class="section-content">
+        <h3>Dados do Cliente</h3>
+        <div class="form-group">
+            <label>Razão Social:</label>
+            <input type="text" id="inpRazao" placeholder="Digite a Razão Social" oninput="this.value = this.value.toUpperCase()">
+        </div>
+        <div class="form-group">
+            <label>Nome do Lead (Sparta):</label>
+            <input type="text" id="inpLead" placeholder="Nome igual do SPARTA" oninput="this.value = this.value.toUpperCase()">
+        </div>
+        
+        <div class="form-group">
+            <label>Em que Estado o cliente fica localizado?</label>
+            <select id="inpEstado">
+                <option value="">Selecione...</option>
+                <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option>
+                <option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option>
+                <option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+                <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option>
+                <option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option>
+                <option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+                <option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Produto:</label>
+            <select id="inpProduto">
+                <option value="MultiCheck">MultiCheck</option>
+                <option value="MultiCrediário">MultiCrediário</option>
+                <option value="PayCheck">PayCheck</option>
+            </select>
+        </div>
+
+        <div class="form-group" style="margin-top: 15px;">
+            <label for="uploadSparta">PESQUISA PROFUNDA (SPARTA):</label>
+            <input type="file" id="uploadSparta" accept="image/*" multiple>
+            <p style="font-size: 12px; color: #666; margin-top: 5px;">Selecione as imagens ou prints da pesquisa (Permite múltiplos arquivos).</p>
+        </div>
+        
+        <div id="containerBotoesPOC" class="poc-buttons-container">
+            <a href="https://teledatainformac-my.sharepoint.com/:f:/g/personal/andre_pinheiro_comercialmulticredito_com_br/IgCh8knfrKrMQK-YEgfiU7fuAablXb1el3J4TiH7lv5OUgA?e=20OcAZ" target="_blank" class="btn-doc-poc">📄 Manual de POC de Negócios</a>
+            <a href="https://teledatainformac-my.sharepoint.com/:f:/g/personal/andre_pinheiro_comercialmulticredito_com_br/IgCs588LnW9vQpCzDokZFRaCATV3Tz847MawZrRM3KUa9OE?e=LAJORs" target="_blank" class="btn-doc-poc">📊 Download Apresentação Padrão de POC</a>
+        </div>
+
+        <button id="btnCriarEmailPOC" class="btn-email-poc" onclick="prepararEmail()">📧 CRIAR E-MAIL DE SOLICITAÇÃO</button>
+    </div>
+</div>
+
+<script>
+    function novaSolicitacao() { 
+        if(confirm("Limpar formulário?")) location.reload(); 
+    }
+
+    function prepararEmail() {
+        // Dados Fixos do novo formato
+        const subTipo = "POC";
+        const subTipoText = "POC DE NEGÓCIOS";
+
+        // Coleta de dados do formulário
+        const razao = document.getElementById('inpRazao').value;
+        const lead = document.getElementById('inpLead').value;
+        const estado = document.getElementById('inpEstado').value;
+        const produtoFull = document.getElementById('inpProduto').value;
+
+        // Código do Produto
+        let prodCode = "";
+        if(produtoFull === "MultiCheck") prodCode = "CH";
+        else if(produtoFull === "MultiCrediário") prodCode = "CR";
+        else if(produtoFull === "PayCheck") prodCode = "PAY";
+        else prodCode = produtoFull;
+
+        // Validação dos Campos Básicos
+        if(!razao || !lead || !estado) {
+            alert("Preencha Razão Social, Lead e Estado.");
+            return;
+        }
+        
+        // Validação Obrigatória do Sparta
+        const spartaInput = document.getElementById('uploadSparta');
+        if (spartaInput.files.length === 0) {
+            alert("ERRO: É obrigatório fazer o upload de pelo menos 1 arquivo no campo PESQUISA PROFUNDA (SPARTA).");
+            return;
+        }
+
+        // Definição de Saudação
+        const now = new Date();
+        const hour = now.getHours();
+        const saudacao = hour < 12 ? "Bom dia" : "Boa tarde";
+
+        // Assunto do E-mail
+        const subject = encodeURIComponent(`${subTipoText} - ${prodCode} - ${razao} - ${lead} - ${estado}`);
+        
+        // Corpo do E-mail (Específico para POC)
+        const rawBody = `${saudacao},
+
+Segue processo para envio ao POC de Negócios do prospect ${lead}.
+
+Em anexo:
+
+- Apresentação de POC de Negócios
+- Consulta (Crivo)
+
+Abaixo diagnóstico do SPARTA:
+
+`;
+
+        const body = encodeURIComponent(rawBody);
+        window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    }
+</script>
+
+</body>
+</html>
